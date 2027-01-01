@@ -28,19 +28,18 @@ synthhive/
 └── src/
     ├── main.jsx
     ├── App.jsx
-    ├── index.css
-    ├── hooks/
-    │   └── useReveal.js
+    ├── index.css          ← todo o visual (cores, tipografia, responsivo)
+    ├── data/
+    │   └── site.js        ← textos, projetos, serviços, e-mail e redes
+    ├── assets/projetos/   ← imagens dos projetos
     └── components/
-        ├── Cursor.jsx
-        ├── HexBackground.jsx
         ├── Nav.jsx
-        ├── Hero.jsx
-        ├── Marquee.jsx
-        ├── Services.jsx
+        ├── Hero.jsx       ← carrossel com os projetos marcados como featured
         ├── Works.jsx
-        ├── Stats.jsx
-        ├── Process.jsx
+        ├── About.jsx
+        ├── Services.jsx
         ├── Contact.jsx
         └── Footer.jsx
 ```
+
+Para trocar textos, adicionar projetos ou ligar as redes sociais, edite só `src/data/site.js`.

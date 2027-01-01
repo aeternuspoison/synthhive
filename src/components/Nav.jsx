@@ -1,93 +1,56 @@
-import { useEffect, useRef, useState } from 'react'
-import { useBreakpoint } from '../hooks/useReveal'
+import { useEffect, useState } from 'react'
+
+const links = [
+  { href: '#projetos', label: 'Projetos' },
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#servicos', label: 'Serviços' },
+]
 
 export default function Nav() {
-  const navRef = useRef(null)
-  const { isMobile } = useBreakpoint()
   const [open, setOpen] = useState(false)
-  const [navHeight, setNavHeight] = useState(0)
 
   useEffect(() => {
-    if (!isMobile) setOpen(false)
-  }, [isMobile])
-
-  useEffect(() => {
-    if (navRef.current) setNavHeight(navRef.current.offsetHeight)
-  })
-
-  useEffect(() => {
-    const onScroll = () => {
-      if (navRef.current) {
-        navRef.current.style.background =
-          window.scrollY > 40 ? 'rgba(10,10,10,0.95)' : 'transparent'
-      }
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const onResize = () => window.innerWidth > 760 && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
     }
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [open])
+
+  const close = () => setOpen(false)
 
   return (
-    <nav ref={navRef} style={{
-      ...styles.nav,
-      padding: isMobile ? '16px 24px' : '24px 48px',
-    }}>
-      <a href="#" style={styles.logo}>
-        Synth<span style={{ color: 'var(--text)' }}>Hive</span>
-      </a>
+    <header className={`nav${open ? ' open' : ''}`}>
+      <div className="container nav-inner">
+        <a href="#top" className="logo" onClick={close}>
+          Synth<span>Hive</span>
+        </a>
 
-      {isMobile ? (
-        <>
-          <button onClick={() => setOpen(!open)} style={styles.hamburger} aria-label="Toggle menu">
-            <span style={{ ...styles.bar, transform: open ? 'rotate(45deg) translate(5px, 6px)' : 'none', transition: 'transform 0.2s' }} />
-            <span style={{ ...styles.bar, opacity: open ? 0 : 1, transition: 'opacity 0.2s' }} />
-            <span style={{ ...styles.bar, transform: open ? 'rotate(-45deg) translate(5px, -6px)' : 'none', transition: 'transform 0.2s' }} />
-          </button>
+        <button
+          className="nav-toggle"
+          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={open}
+          aria-controls="nav-links"
+          onClick={() => setOpen(!open)}
+        >
+          <span /><span /><span />
+        </button>
 
-          {open && (
-            <ul style={{ ...styles.mobileMenu, top: navHeight }}>
-              {menuItems(setOpen)}
-            </ul>
-          )}
-        </>
-      ) : (
-        <ul style={styles.ul}>{menuItems()}</ul>
-      )}
-    </nav>
+        <ul className="nav-links" id="nav-links">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} onClick={close}>{l.label}</a>
+            </li>
+          ))}
+          <li>
+            <a href="#contato" className="btn btn-primary" onClick={close}>Contato</a>
+          </li>
+        </ul>
+      </div>
+    </header>
   )
-}
-
-const menuItems = (close) =>
-  ['#services', '#works', '#process'].map((href, i) => (
-    <li key={i}>
-      <a href={href} style={styles.link} onClick={() => close?.(false)}>
-        {['Serviços', 'Portfólio', 'Processo'][i]}
-      </a>
-    </li>
-  )).concat(
-    <li key="contact">
-      <a href="#contact" style={{ ...styles.link, ...styles.cta }} onClick={() => close?.(false)}>
-        Contato
-      </a>
-    </li>
-  )
-
-const styles = {
-  nav: {
-    position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-    backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,214,0,0.08)',
-    transition: 'background 0.3s',
-  },
-  logo: { fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.8rem', letterSpacing: 4, color: 'var(--yellow)', textDecoration: 'none' },
-  ul: { listStyle: 'none', display: 'flex', gap: 40, alignItems: 'center' },
-  mobileMenu: {
-    position: 'fixed', left: 0, right: 0,
-    background: 'rgba(10,10,10,0.98)', listStyle: 'none',
-    padding: 30, display: 'flex', flexDirection: 'column', gap: 20,
-    borderBottom: '1px solid rgba(255,214,0,0.1)',
-  },
-  link: { textDecoration: 'none', color: 'var(--text)', fontSize: '0.9rem', letterSpacing: 2, textTransform: 'uppercase' },
-  cta: { background: 'var(--yellow)', color: 'var(--black)', padding: '10px 24px', fontWeight: 700 },
-  hamburger: { display: 'flex', flexDirection: 'column', gap: 5, background: 'transparent', border: 'none', padding: 4 },
-  bar: { display: 'block', width: 25, height: 3, background: 'var(--yellow)', borderRadius: 2 },
 }

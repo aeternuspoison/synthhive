@@ -1,90 +1,31 @@
-import { useBreakpoint } from '../hooks/useReveal'
-
-import aeternus from '../assets/projetos/aeternuspoison.png'
-import hexfall from '../assets/projetos/hexfall.png'
-import egito from '../assets/projetos/Egito.png'
-import skiter from '../assets/projetos/skiter.png'
-import fennec from '../assets/projetos/fennecFrenzy.png'
-
-const works = [
-  { tag: 'Thumbnail',        title: 'AETERNUS POISON',      image: aeternus, span: true },
-  { tag: 'Game Development', title: 'HEXFALL',               image: hexfall },
-  { tag: 'Animação 3D',      title: 'EGITO - SÉRIE ANIMADA', image: egito },
-  { tag: 'Visualizer',       title: 'SKITER - MUSIC VIDEO',  image: skiter },
-  { tag: 'Game Development', title: 'Fennec Frenzy',         image: fennec },
-]
+import { projects } from '../data/site'
 
 export default function Works() {
-  const { isMobile, isTablet, isDesktop } = useBreakpoint()
-
   return (
-    <section id="works" style={{
-      ...styles.section,
-      padding: isMobile ? '80px 24px' : '120px 48px',
-    }}>
-      <div style={{
-        ...styles.header,
-        flexDirection: isMobile ? 'column' : 'row',
-        alignItems: isMobile ? 'flex-start' : 'flex-end',
-        gap: isMobile ? 24 : 0,
-      }}>
-        <div>
-          <p style={styles.label}>// Portfólio</p>
-          <h2 style={styles.title}>NOSSO<br />TRABALHO</h2>
+    <section id="projetos" className="section">
+      <div className="container">
+        <div className="section-head">
+          <h2 className="section-title">Projetos</h2>
+          <p className="section-lead">
+            Jogos, séries animadas, clipes e peças de divulgação que saíram do nosso estúdio.
+          </p>
         </div>
-        <a href="#contact" style={styles.btnOutline}>Ver Tudo →</a>
-      </div>
 
-      <div style={{
-        ...styles.grid,
-        ...(isMobile  && styles.gridMobile),
-        ...(isTablet  && styles.gridTablet),
-        ...(isDesktop && styles.gridDesktop),
-      }}>
-        {works.map((w, i) => (
-          <div key={i} style={{
-            ...styles.item,
-            gridRow: isDesktop && w.span ? 'span 2' : undefined,
-            height: isMobile ? 280 : undefined,
-          }}>
-            <div style={styles.bg}>
-              <img src={w.image} alt={w.title} style={styles.image} />
-            </div>
-            <div style={styles.overlay}>
-              <p style={styles.tag}>{w.tag}</p>
-              <h3 style={styles.workTitle}>{w.title}</h3>
-            </div>
-            {!isMobile && <div style={styles.deco} />}
-          </div>
-        ))}
+        <div className="works-grid">
+          {projects.map((p) => (
+            <article key={p.id} className="work">
+              <div className="work-media">
+                <img src={p.image} alt={p.title} loading="lazy" />
+              </div>
+              <div className="work-info">
+                <p className="work-category">{p.category}</p>
+                <h3 className="work-title">{p.title}</h3>
+                {p.description && <p className="work-desc">{p.description}</p>}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
-}
-
-const styles = {
-  section: { background: 'var(--dark)', position: 'relative', zIndex: 1 },
-  header: { display: 'flex', justifyContent: 'space-between', marginBottom: 60 },
-  label: { fontSize: '0.65rem', letterSpacing: 5, color: 'var(--yellow)', textTransform: 'uppercase', marginBottom: 16 },
-  title: { fontFamily: "'Bebas Neue', sans-serif", fontSize: 'clamp(2.5rem, 6vw, 5rem)', lineHeight: 1, letterSpacing: 2 },
-  btnOutline: {
-    border: '1px solid rgba(255,214,0,0.4)', color: 'var(--yellow)', padding: '16px 40px',
-    fontFamily: "'Space Mono', monospace", fontSize: '0.75rem', fontWeight: 700,
-    letterSpacing: 3, textTransform: 'uppercase', background: 'transparent', textDecoration: 'none', display: 'inline-block',
-  },
-  grid: { display: 'grid', gap: 4 },
-  gridDesktop: { gridTemplateColumns: '2fr 1fr 1fr', gridTemplateRows: '340px 240px' },
-  gridTablet:  { gridTemplateColumns: '1fr 1fr', gridTemplateRows: '300px 300px', gap: 8 },
-  gridMobile:  { gridTemplateColumns: '1fr', gridTemplateRows: 'auto', gap: 16 },
-  item: { position: 'relative', overflow: 'hidden', background: 'var(--mid)' },
-  bg: { position: 'absolute', inset: 0 },
-  image: { width: '100%', height: '100%', objectFit: 'cover' },
-  overlay: {
-    position: 'absolute', inset: 0,
-    background: 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%)',
-    display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: 32,
-  },
-  tag: { fontSize: '0.6rem', letterSpacing: 3, color: 'var(--yellow)', textTransform: 'uppercase', marginBottom: 8 },
-  workTitle: { fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.6rem', letterSpacing: 2 },
-  deco: { position: 'absolute', top: 24, right: 24, width: 50, height: 50, border: '1px solid rgba(255,214,0,0.3)' },
 }
