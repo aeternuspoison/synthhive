@@ -1,48 +1,25 @@
-import { useBreakpoint } from '../hooks/useReveal'
+import { socials } from '../data/site'
 
 export default function Footer() {
-  const { isMobile } = useBreakpoint()
+  const active = socials.filter((s) => s.url)
 
   return (
-    <footer style={{
-      ...styles.footer,
-      padding: isMobile ? '40px 24px' : '48px',
-      flexDirection: isMobile ? 'column' : 'row',
-      textAlign: isMobile ? 'center' : 'left',
-      gap: isMobile ? 32 : 0,
-    }}>
-      <a href="#" style={styles.logo}>
-        Synth<span style={{ color: 'var(--text)' }}>Hive</span>
-      </a>
+    <footer className="footer">
+      <div className="container footer-inner">
+        <a href="#top" className="logo">Synth<span>Hive</span></a>
 
-      <div style={{
-        ...styles.links,
-        flexDirection: isMobile ? 'column' : 'row',
-        alignItems: 'center',
-        gap: isMobile ? 16 : 32,
-      }}>
-        {['Instagram', 'Behance', 'LinkedIn', 'YouTube'].map((s) => (
-          <a key={s} href="#" style={styles.link}>{s}</a>
-        ))}
+        {active.length > 0 && (
+          <ul className="footer-links">
+            {active.map((s) => (
+              <li key={s.name}>
+                <a href={s.url} target="_blank" rel="noreferrer">{s.name}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <p>© {new Date().getFullYear()} SynthHive Studio</p>
       </div>
-
-      <p style={styles.copy}>© 2026 SynthHive Studio</p>
     </footer>
   )
-}
-
-const styles = {
-  footer: {
-    background: 'var(--black)',
-    borderTop: '1px solid rgba(255,214,0,0.1)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    position: 'relative',
-    zIndex: 1,
-  },
-  logo: { fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.5rem', letterSpacing: 4, color: 'var(--yellow)', textDecoration: 'none' },
-  links: { display: 'flex' },
-  link: { fontSize: '0.65rem', letterSpacing: 2, textTransform: 'uppercase', color: 'rgba(232,232,232,0.3)', textDecoration: 'none', transition: 'color 0.2s' },
-  copy: { fontSize: '0.65rem', color: 'rgba(232,232,232,0.2)', letterSpacing: 2 },
 }
