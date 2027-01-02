@@ -1,4 +1,5 @@
 import { projects } from '../data/site'
+import Carousel from './Carousel'
 
 export default function Works() {
   return (
@@ -15,7 +16,11 @@ export default function Works() {
           {projects.map((p) => (
             <article key={p.id} className="work">
               <div className="work-media">
-                <img src={p.image} alt={p.title} loading="lazy" />
+                {p.images?.length > 1 ? (
+                  <Carousel images={p.images} label={p.title} />
+                ) : (
+                  <img src={p.image} alt={p.title} loading="lazy" />
+                )}
               </div>
               <div className="work-info">
                 <p className="work-category">{p.category}</p>
