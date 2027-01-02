@@ -157,6 +157,42 @@ p { text-wrap: pretty; }
 .work-title { font-size: 22px; margin-top: 2px; }
 .work:first-child .work-title { font-size: clamp(24px, 3vw, 32px); }
 .work-desc { color: var(--muted); margin-top: 6px; max-width: 620px; }
+
+/* Carrossel (cards com várias imagens) */
+.carousel { position: relative; width: 100%; height: 100%; }
+.carousel:focus-visible { outline-offset: -2px; }
+.carousel-track {
+  display: flex; width: 100%; height: 100%;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; user-select: none; }
+.work:hover .carousel-slide img { transform: none; }
+.carousel-btn {
+  position: absolute; top: 50%; translate: 0 -50%;
+  width: 44px; height: 44px; border-radius: 50%; border: 0;
+  display: grid; place-items: center;
+  background: rgb(11 11 11 / .6); backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .2s ease, background-color .2s ease;
+}
+.carousel-btn svg { width: 20px; height: 20px; fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.carousel-btn--prev { left: 12px; }
+.carousel-btn--next { right: 12px; }
+.carousel:hover .carousel-btn, .carousel:focus-within .carousel-btn { opacity: 1; }
+.carousel-btn:hover { background: rgb(11 11 11 / .85); }
+.carousel-btn:disabled { opacity: 0 !important; pointer-events: none; }
+.carousel-dots { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; display: flex; gap: 4px; }
+.carousel-dot {
+  width: 24px; height: 24px; border: 0; background: none; display: grid; place-items: center;
+}
+.carousel-dot::after {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: rgb(242 242 242 / .5); transition: background-color .2s ease, width .2s ease;
+}
+.carousel-dot.is-active::after { width: 18px; border-radius: 4px; background: var(--yellow); }
+@media (hover: none) { .carousel-btn { opacity: 1; } }
 @media (max-width: 760px) {
   .works-grid { grid-template-columns: 1fr; gap: 32px; }
   .section-head { flex-direction: column; align-items: start; }

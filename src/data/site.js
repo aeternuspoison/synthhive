@@ -1,16 +1,14 @@
-// Conteúdo do site num lugar só: edite aqui sem mexer nos componentes.
 
 import aeternus from '../assets/projetos/aeternuspoison.png'
 import hexfall from '../assets/projetos/hexfall.png'
 import egito from '../assets/projetos/Egito.png'
-import skiter from '../assets/projetos/skiter.png'
 import fennec from '../assets/projetos/fennecFrenzy.png'
+import pxDeserto from '../assets/projetos/pixelScenes/deserto.jpg'
+import pxNeve from '../assets/projetos/pixelScenes/neve.jpg'
+import pxDoctorWho from '../assets/projetos/pixelScenes/doctorwho.jpg'
 
-export const contactEmail = 'eragondoledrag@gmail.com'
+export const contactEmail = 'synthhive.studio@gmail.com'
 
-// A ordem da lista é a ordem da grade de projetos.
-// featured: número → aparece no carrossel do topo, nessa ordem (1 primeiro). false = fora do carrossel.
-// description: texto curto (1–2 frases). Vazio = não aparece.
 export const projects = [
   {
     id: 'egito',
@@ -37,11 +35,17 @@ export const projects = [
     description: '',
   },
   {
-    id: 'skiter',
-    title: 'Skiter',
-    category: 'Visualizer · clipe musical',
-    image: skiter,
-    featured: 3,
+    id: 'pixel-scenes',
+    title: 'Pixel Scenes',
+    category: 'Pixel art',
+    image: pxDeserto,
+    // images: várias imagens → o card vira um carrossel
+    images: [
+      { src: pxDeserto, alt: 'Cena em pixel art: deserto' },
+      { src: pxNeve, alt: 'Cena em pixel art: neve' },
+      { src: pxDoctorWho, alt: 'Cena em pixel art: Doctor Who' },
+    ],
+    featured: false,
     description: '',
   },
   {
@@ -69,7 +73,6 @@ export const services = [
   },
 ]
 
-// Preencha a url para a rede aparecer no rodapé. Sem url, ela fica escondida.
 export const socials = [
   { name: 'Instagram', url: '' },
   { name: 'Behance', url: '' },
