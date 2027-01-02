@@ -39,7 +39,6 @@ export const projects = [
     title: 'Pixel Scenes',
     category: 'Pixel art',
     image: pxDeserto,
-    // images: várias imagens → o card vira um carrossel
     images: [
       { src: pxDeserto, alt: 'Cena em pixel art: deserto' },
       { src: pxNeve, alt: 'Cena em pixel art: neve' },
